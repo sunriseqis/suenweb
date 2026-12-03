@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="SuenWeb">
-  <!-- 单色版：用于强调色方块内，颜色随 currentColor -->
-  <rect x="22" y="22" width="30" height="30" fill="currentColor" opacity="0.55"/>
-  <path d="M52 22h54v88l-27-18-27 18z" fill="currentColor"/>
-</svg>

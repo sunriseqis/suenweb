@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="ui.css" />
+    <title>SuenWeb 设置</title>
+    <style>
+      body { width: auto; max-width: 520px; margin: 32px auto; padding: 0 16px 56px; }
+      main { padding: 16px 0; }
+      h1 { font-size: 18px; font-weight: 500; margin: 0 0 14px; }
+      h2 { font-size: 13px; font-weight: 600; letter-spacing: .06em; opacity: .7; margin: 0 0 10px; }
+      .box { border: 1px solid rgba(255,255,255,.08); border-radius: 10px; padding: 14px 16px; margin-bottom: 16px; }
+      .file-btn { display: inline-flex; align-items: center; }
+      .note { font-size: 12px; opacity: .7; margin: 8px 0 0; line-height: 1.5; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <img class="mark" src="../icons/icon-32.png" alt="" />
+      <strong>SuenWeb</strong>
+    </header>
+
+    <main>
+      <h1>连接 Flame</h1>
+
+      <div id="loginForm" class="box">
+        <label class="field">
+          <span>Flame 地址</span>
+          <input id="baseUrl" placeholder="http://192.168.89.3:5005" autocomplete="off" />
+        </label>
+        <label class="field">
+          <span>访问密码</span>
+          <input id="password" type="password" placeholder="容器里的 PASSWORD" autocomplete="off" />
+        </label>
+        <div class="row">
+          <button id="login" class="primary">登录</button>
+          <button id="test">测试</button>
+        </div>
+      </div>
+
+      <div id="accountBox" hidden>
+        <p id="serverLine" class="server-line"></p>
+
+        <div class="box">
+          <h2>收藏夹</h2>
+          <div class="row">
+            <button id="export">导出为 HTML</button>
+            <label class="file-btn">
+              <button id="importPick" type="button">导入 HTML</button>
+              <input id="importFile" type="file" accept=".html,.htm,text/html" hidden />
+            </label>
+          </div>
+          <p id="importPreview" class="note"></p>
+          <div class="row" style="margin-top: 10px">
+            <button id="importCommit" class="primary" hidden>确认导入</button>
+          </div>
+        </div>
+
+        <div class="box">
+          <h2>WebDAV 自动备份</h2>
+          <label class="field">
+            <span>WebDAV 目录地址</span>
+            <input id="wdUrl" placeholder="https://dav.example.com/remote.php/dav/files/me/flame" autocomplete="off" />
+          </label>
+          <label class="field">
+            <span>用户名</span>
+            <input id="wdUser" autocomplete="off" />
+          </label>
+          <label class="field">
+            <span>密码</span>
+            <input id="wdPass" type="password" autocomplete="off" />
+          </label>
+          <label class="field">
+            <span>间隔（小时）</span>
+            <input id="wdInterval" type="number" min="1" max="168" value="12" />
+          </label>
+          <label class="toggle">
+            <input id="wdEnabled" type="checkbox" />
+            <span>启用自动备份，每次覆盖上传 flame-backup.html</span>
+          </label>
+          <div class="row" style="margin-top: 12px">
+            <button id="wdSave" class="primary">保存备份设置</button>
+            <button id="wdTest">立即备份一次</button>
+          </div>
+          <p id="wdStatus" class="note"></p>
+        </div>
+
+        <div class="row">
+          <button id="logout">登出</button>
+        </div>
+      </div>
+
+      <p id="status" class="status" role="status" style="margin-top: 12px"></p>
+    </main>
+
+    <script src="api.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

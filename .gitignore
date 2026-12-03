@@ -1,39 +1,17 @@
-# 依赖与运行时
-node_modules/
-/data/
-*.log
-.env
-.env.*
-.DS_Store
-
-# 构建产物（一律生成，不入库）
-/public/
+# 构建产物
 dist/
-.pack/
-fn/app/bin/
-fn/app/server/
-fn/app/web/
-fn/app/ui/images/
-web/dist/
-addons/dist/
-addons/*.xpi
-addons/*.crx
-addons/*.zip
-fn/build/
-fn/*.fpk
+extension/dist/
+node_modules/
 
-# 密钥与证书
-*.pem
-*.key
-*.p12
-*.p7b
-*.crt
+# DSH 会话产物
+.dsh-vision-router/
+
+# 本地数据与密钥
+data/
+.env
+*.log
 
 # 编辑器
+.DS_Store
 .idea/
 .vscode/
-*.swp
-output/
-
-# 测试数据
-server/data/

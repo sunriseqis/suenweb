@@ -1,0 +1,715 @@
+{
+  "version": "1.2.0",
+  "source": "@mdi/js 6.4.95，共 6495 个图标；本文件的每个值都在 scripts/icons/mdi-names.txt 里校验过（loadDictionary 会抛错阻止写错）",
+  "usage": "icon 字段用短横线名（dash-separated），如 nas / github / chart-line；Flame 的 iconParser 会把它转成 mdiNas / mdiGithub / mdiChartLine。名字不存在时会静默退化成 mdiCancel。",
+  "domains": {
+    "github.com": "github",
+    "gist.github.com": "github",
+    "gitlab.com": "gitlab",
+    "bitbucket.org": "bitbucket",
+    "gitee.com": "git",
+    "stackoverflow.com": "stack-overflow",
+    "segmentfault.com": "comment-question",
+    "v2ex.com": "forum",
+    "npmjs.com": "npm",
+    "nodejs.org": "nodejs",
+    "docker.com": "docker",
+    "hub.docker.com": "docker",
+    "portainer.io": "docker",
+    "kubernetes.io": "kubernetes",
+    "juejin.cn": "code-braces",
+    "csdn.net": "code-tags",
+    "oschina.net": "code-tags",
+    "youtube.com": "youtube",
+    "youtu.be": "youtube",
+    "netflix.com": "netflix",
+    "spotify.com": "spotify",
+    "vimeo.com": "vimeo",
+    "twitch.tv": "twitch",
+    "bilibili.com": "television-classic",
+    "douyin.com": "video",
+    "wikipedia.org": "wikipedia",
+    "zhihu.com": "chat-question",
+    "weibo.com": "bullhorn",
+    "douban.com": "book-open-page-variant",
+    "reddit.com": "reddit",
+    "discord.com": "discord",
+    "discord.gg": "discord",
+    "t.me": "send",
+    "web.telegram.org": "send",
+    "google.com": "google",
+    "mail.google.com": "gmail",
+    "drive.google.com": "google-drive",
+    "scholar.google.com": "school",
+    "translate.google.com": "book-alphabet",
+    "deepl.com": "translate",
+    "bing.com": "microsoft-bing",
+    "duckduckgo.com": "duck",
+    "baidu.com": "paw",
+    "facebook.com": "facebook",
+    "instagram.com": "instagram",
+    "twitter.com": "twitter",
+    "x.com": "twitter",
+    "linkedin.com": "linkedin",
+    "pinterest.com": "pinterest",
+    "snapchat.com": "snapchat",
+    "skype.com": "skype",
+    "amazon.com": "package-variant",
+    "taobao.com": "shopping",
+    "jd.com": "shopping",
+    "ebay.com": "store",
+    "dropbox.com": "dropbox",
+    "onedrive.live.com": "microsoft-onedrive",
+    "mega.nz": "cloud",
+    "aliyun.com": "cloud",
+    "cloud.tencent.com": "cloud-outline",
+    "huaweicloud.com": "cloud-check",
+    "plex.tv": "plex",
+    "emby.media": "movie-open-outline",
+    "kodi.tv": "kodi",
+    "jellyfin.org": "filmstrip",
+    "grafana.com": "chart-areaspline",
+    "home-assistant.io": "home-assistant",
+    "nextcloud.com": "cloud-upload",
+    "syncthing.net": "sync",
+    "notion.so": "notebook-outline",
+    "obsidian.md": "notebook",
+    "evernote.com": "note-text",
+    "arxiv.org": "script-text",
+    "medium.com": "post",
+    "substack.com": "post",
+    "sspai.com": "newspaper-variant",
+    "ithome.com": "newspaper-variant",
+    "12306.cn": "train",
+    "unsplash.com": "camera-image",
+    "pixabay.com": "image-search",
+    "figma.com": "vector-square",
+    "dribbble.com": "palette",
+    "behance.net": "shape",
+    "openweathermap.org": "weather-partly-cloudy",
+    "microsoft.com": "microsoft",
+    "apple.com": "apple",
+    "linux.org": "linux",
+    "ubuntu.com": "ubuntu",
+    "debian.org": "debian",
+    "code.visualstudio.com": "microsoft-visual-studio",
+    "steampowered.com": "steam",
+    "openwrt.org": "router-wireless",
+    "synology.com": "nas",
+    "bitwarden.com": "shield-lock",
+    "1password.com": "key-variant",
+    "cloudflare.com": "cloud-outline",
+    "archive.org": "library",
+    "proxmox.com": "server",
+    "v2raya.org": "vpn",
+    "zerotier.com": "vpn",
+    "ventoy.net": "usb-flash-drive",
+    "iconfont.cn": "shape",
+    "localsend.org": "send",
+    "siliconflow.cn": "lightning-bolt",
+    "itellyou.cn": "microsoft-windows",
+    "winos.me": "microsoft-windows",
+    "sysceo.com": "tools",
+    "ghxi.com": "package-variant",
+    "steamgriddb.com": "image-multiple",
+    "nga.cn": "forum",
+    "4kbt.org": "magnet",
+    "yuque.com": "notebook",
+    "spaceship.com": "web",
+    "chuangkit.com": "palette",
+    "fkw.com": "palette",
+    "baimiaoapp.com": "text-search",
+    "appsgeyser.com": "cellphone",
+    "1ppt.com": "file-document-multiple",
+    "qianlima.com": "briefcase",
+    "hfztb.cn": "briefcase",
+    "henkaku.xyz": "key-variant",
+    "byrutgame.org": "download",
+    "tekqart.com": "forum",
+    "abxyplus.com": "store",
+    "doubao.com": "robot",
+    "deepseek.com": "brain",
+    "chatgpt.com": "creation",
+    "siyuan-note.com": "notebook-edit",
+    "ugreen.com": "nas",
+    "mossfrp.top": "lan-connect",
+    "chmlfrp.cn": "router-network",
+    "189.cn": "cloud-download",
+    "ly93.cc": "cloud-download",
+    "sub.cmliussss.com": "sync",
+    "cloudflare-cn.com": "cloud-outline",
+    "tingwu.aliyun.com": "microphone",
+    "090227.xyz": "lightning-bolt",
+    "milu.ink": "package-variant"
+  },
+  "keywords": [
+    [
+      "github",
+      "github"
+    ],
+    [
+      "gitlab",
+      "gitlab"
+    ],
+    [
+      "gitee",
+      "git"
+    ],
+    [
+      "portainer",
+      "docker"
+    ],
+    [
+      "docker",
+      "docker"
+    ],
+    [
+      "容器",
+      "docker"
+    ],
+    [
+      "镜像",
+      "package-variant"
+    ],
+    [
+      "群晖",
+      "nas"
+    ],
+    [
+      "synology",
+      "nas"
+    ],
+    [
+      "nas",
+      "nas"
+    ],
+    [
+      "openwrt",
+      "router-wireless"
+    ],
+    [
+      "路由",
+      "router-wireless"
+    ],
+    [
+      "router",
+      "router-wireless"
+    ],
+    [
+      "交换机",
+      "lan-connect"
+    ],
+    [
+      "grafana",
+      "chart-areaspline"
+    ],
+    [
+      "prometheus",
+      "chart-line"
+    ],
+    [
+      "监控",
+      "chart-line"
+    ],
+    [
+      "股票",
+      "chart-line"
+    ],
+    [
+      "基金",
+      "chart-donut"
+    ],
+    [
+      "jellyfin",
+      "filmstrip"
+    ],
+    [
+      "emby",
+      "movie-open-outline"
+    ],
+    [
+      "plex",
+      "plex"
+    ],
+    [
+      "影音",
+      "movie-open"
+    ],
+    [
+      "影院",
+      "movie-open"
+    ],
+    [
+      "qbittorrent",
+      "download"
+    ],
+    [
+      "transmission",
+      "download"
+    ],
+    [
+      "下载",
+      "download"
+    ],
+    [
+      "磁力",
+      "magnet"
+    ],
+    [
+      "nextcloud",
+      "cloud-upload"
+    ],
+    [
+      "网盘",
+      "cloud-upload"
+    ],
+    [
+      "备份",
+      "cloud-upload"
+    ],
+    [
+      "backup",
+      "cloud-upload"
+    ],
+    [
+      "图床",
+      "image-multiple"
+    ],
+    [
+      "相册",
+      "camera-image"
+    ],
+    [
+      "wiki",
+      "wikipedia"
+    ],
+    [
+      "百科",
+      "wikipedia"
+    ],
+    [
+      "mail",
+      "email-outline"
+    ],
+    [
+      "邮箱",
+      "email-outline"
+    ],
+    [
+      "邮局",
+      "email-outline"
+    ],
+    [
+      "知乎",
+      "chat-question"
+    ],
+    [
+      "微博",
+      "bullhorn"
+    ],
+    [
+      "豆瓣",
+      "book-open-page-variant"
+    ],
+    [
+      "掘金",
+      "code-braces"
+    ],
+    [
+      "博客园",
+      "code-tags"
+    ],
+    [
+      "代码",
+      "code-tags"
+    ],
+    [
+      "code",
+      "code-tags"
+    ],
+    [
+      "api",
+      "api"
+    ],
+    [
+      "博客",
+      "post"
+    ],
+    [
+      "blog",
+      "post"
+    ],
+    [
+      "新闻",
+      "newspaper"
+    ],
+    [
+      "news",
+      "newspaper"
+    ],
+    [
+      "音乐",
+      "music"
+    ],
+    [
+      "music",
+      "music"
+    ],
+    [
+      "视频",
+      "video"
+    ],
+    [
+      "video",
+      "video"
+    ],
+    [
+      "论坛",
+      "forum"
+    ],
+    [
+      "forum",
+      "forum"
+    ],
+    [
+      "社区",
+      "forum"
+    ],
+    [
+      "bbs",
+      "forum"
+    ],
+    [
+      "商城",
+      "store"
+    ],
+    [
+      "shop",
+      "store"
+    ],
+    [
+      "购物",
+      "cart-outline"
+    ],
+    [
+      "支付",
+      "credit-card"
+    ],
+    [
+      "银行",
+      "bank"
+    ],
+    [
+      "财务",
+      "finance"
+    ],
+    [
+      "教育",
+      "school"
+    ],
+    [
+      "学习",
+      "school"
+    ],
+    [
+      "课程",
+      "school"
+    ],
+    [
+      "论文",
+      "file-find"
+    ],
+    [
+      "医院",
+      "hospital"
+    ],
+    [
+      "健康",
+      "heart-pulse"
+    ],
+    [
+      "机票",
+      "airplane"
+    ],
+    [
+      "旅行",
+      "map-marker-path"
+    ],
+    [
+      "地图",
+      "map-marker"
+    ],
+    [
+      "日历",
+      "calendar-month"
+    ],
+    [
+      "待办",
+      "calendar-month"
+    ],
+    [
+      "翻译",
+      "translate"
+    ],
+    [
+      "词典",
+      "book-alphabet"
+    ],
+    [
+      "服务器",
+      "server"
+    ],
+    [
+      "虚拟机",
+      "server"
+    ],
+    [
+      "面板",
+      "server-network"
+    ],
+    [
+      "server",
+      "server"
+    ],
+    [
+      "测速",
+      "speedometer"
+    ],
+    [
+      "speedtest",
+      "speedometer"
+    ],
+    [
+      "固件",
+      "chip"
+    ],
+    [
+      "firmware",
+      "chip"
+    ],
+    [
+      "密码",
+      "key-variant"
+    ],
+    [
+      "密码库",
+      "shield-lock"
+    ],
+    [
+      "网桥",
+      "lan"
+    ],
+    [
+      "状态",
+      "poll"
+    ],
+    [
+      "统计",
+      "chart-bar"
+    ],
+    [
+      "dpanel",
+      "docker"
+    ],
+    [
+      "lucky",
+      "dns"
+    ],
+    [
+      "绿联",
+      "nas"
+    ],
+    [
+      "ugreen",
+      "nas"
+    ],
+    [
+      "豆包",
+      "robot"
+    ],
+    [
+      "doubao",
+      "robot"
+    ],
+    [
+      "deepseek",
+      "brain"
+    ],
+    [
+      "chatgpt",
+      "creation"
+    ],
+    [
+      "openai",
+      "creation"
+    ],
+    [
+      "硅基流动",
+      "lightning-bolt"
+    ],
+    [
+      "siliconflow",
+      "lightning-bolt"
+    ],
+    [
+      "zerotier",
+      "vpn"
+    ],
+    [
+      "v2ray",
+      "vpn"
+    ],
+    [
+      "edgetunnel",
+      "vpn"
+    ],
+    [
+      "frp",
+      "lan-connect"
+    ],
+    [
+      "内网穿透",
+      "lan-connect"
+    ],
+    [
+      "订阅转换",
+      "sync"
+    ],
+    [
+      "ventoy",
+      "usb-flash-drive"
+    ],
+    [
+      "iconfont",
+      "shape"
+    ],
+    [
+      "设计",
+      "palette"
+    ],
+    [
+      "ocr",
+      "text-search"
+    ],
+    [
+      "文字识别",
+      "text-search"
+    ],
+    [
+      "localsend",
+      "send"
+    ],
+    [
+      "msdn",
+      "microsoft-windows"
+    ],
+    [
+      "精简版系统",
+      "microsoft-windows"
+    ],
+    [
+      "启动盘",
+      "usb-flash-drive"
+    ],
+    [
+      "封面",
+      "image-multiple"
+    ],
+    [
+      "语雀",
+      "notebook"
+    ],
+    [
+      "笔记",
+      "notebook-edit"
+    ],
+    [
+      "思源",
+      "notebook-edit"
+    ],
+    [
+      "云盘",
+      "cloud-download"
+    ],
+    [
+      "直链",
+      "cloud-download"
+    ],
+    [
+      "steam",
+      "steam"
+    ],
+    [
+      "psv",
+      "key-variant"
+    ],
+    [
+      "破解",
+      "key-variant"
+    ],
+    [
+      "游戏",
+      "gamepad-variant"
+    ],
+    [
+      "短剧",
+      "movie-open"
+    ],
+    [
+      "影视",
+      "movie-open"
+    ],
+    [
+      "电影",
+      "movie-open"
+    ],
+    [
+      "蓝光",
+      "magnet"
+    ],
+    [
+      "bt",
+      "magnet"
+    ],
+    [
+      "域名",
+      "web"
+    ],
+    [
+      "虚拟网卡",
+      "vpn"
+    ]
+  ],
+  "fallback": [
+    "web",
+    "earth",
+    "compass",
+    "link",
+    "link-variant",
+    "bookmark-outline",
+    "bookmark",
+    "bookmark-multiple",
+    "star",
+    "folder-star",
+    "text-box",
+    "post",
+    "newspaper",
+    "tag-multiple",
+    "label",
+    "api",
+    "code-tags",
+    "cloud",
+    "cloud-outline",
+    "server",
+    "server-network",
+    "account-circle",
+    "account-group",
+    "briefcase",
+    "office-building",
+    "tools",
+    "cog",
+    "lightning-bolt",
+    "rocket-launch",
+    "check-decagram"
+  ]
+}

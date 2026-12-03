@@ -1,0 +1,353 @@
+/* suenweb 3.0.0 —— 视觉跟随 Flame
+ *
+ * 令牌与组件样式直接对应 Flame 的客户端源码：
+ *   client/src/index.css           --color-background / --color-primary / --color-accent / Roboto 14px
+ *   UI/Buttons/Button             1px accent 边框，hover 反色填充，4px 圆角
+ *   UI/Forms/InputGroup           无边框、primary 底色、反色文字、10px padding、4px 圆角
+ *   Apps/AppCard                  hover 背景 rgba(0,0,0,.2)、细节文字大写、次级文字用 accent
+ *
+ * 默认令牌 = Flame 的 tron 主题（Flame 默认主题）；浅色下用 cloud 主题的三色。
+ * 唯一自加的是 --color-danger：Flame 调色板里没有错误色，但断线提示必须能一眼看出。
+ */
+
+:root {
+  color-scheme: dark;
+  --color-background: #242b33;
+  --color-primary: #effbff;
+  --color-accent: #6ee2ff;
+  --color-danger: #ff8f8f;
+  --spacing-ui: 10px;
+  --radius: 4px;
+  --hairline: rgba(239, 251, 255, 0.18);
+  --hover-veil: rgba(0, 0, 0, 0.2);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --color-background: #f1f2f0;
+    --color-primary: #35342f;
+    --color-accent: #37bbe4;
+    --color-danger: #c0392b;
+    --hairline: rgba(53, 52, 47, 0.18);
+    --hover-veil: rgba(0, 0, 0, 0.08);
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 340px;
+  background-color: var(--color-background);
+  color: var(--color-primary);
+  font-family: Roboto, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  transition: background-color 0.3s;
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+/* ---- 头部 ---- */
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+header strong {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+header .ghost {
+  margin-left: auto;
+}
+
+.mark {
+  width: 18px;
+  height: 18px;
+  display: block;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+main {
+  padding: 12px;
+  display: grid;
+  gap: 8px;
+}
+
+/* ---- 文本 ---- */
+
+.title {
+  font-size: 14px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.url {
+  color: var(--color-accent);
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status {
+  min-height: 16px;
+  color: var(--color-accent);
+  font-size: 12px;
+  white-space: pre-line;
+}
+
+.status.error {
+  color: var(--color-danger);
+}
+
+/* ---- 按钮（Flame Button） ---- */
+
+button {
+  padding: 8px 15px;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius);
+  background-color: var(--color-background);
+  color: var(--color-primary);
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+button:hover {
+  background-color: var(--color-accent);
+  color: var(--color-background);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+button.primary {
+  background-color: var(--color-accent);
+  color: var(--color-background);
+  border-color: var(--color-accent);
+}
+
+button.primary:hover {
+  filter: brightness(1.06);
+}
+
+button.ghost {
+  border: 0;
+  background: none;
+  color: var(--color-accent);
+  padding: 0 4px;
+  font-size: 12px;
+}
+
+button.ghost:hover {
+  background: none;
+  color: var(--color-primary);
+}
+
+button.link {
+  border: 0;
+  background: none;
+  color: var(--color-accent);
+  padding: 0;
+  text-decoration: underline;
+  font-size: 12px;
+}
+
+button.link:hover {
+  background: none;
+  color: var(--color-primary);
+}
+
+.row {
+  display: flex;
+  gap: 6px;
+}
+
+button.wide,
+button.primary.wide {
+  width: 100%;
+}
+
+/* ---- 输入（Flame InputGroup） ---- */
+
+.field {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.field > span,
+label > span {
+  font-size: 12px;
+  color: var(--color-primary);
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: none;
+  border-radius: var(--radius);
+  padding: 10px;
+  background-color: var(--color-primary);
+  color: var(--color-background);
+  font-family: inherit;
+  font-size: 13px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -1px;
+}
+
+input[type='checkbox'] {
+  width: auto;
+  padding: 0;
+  accent-color: var(--color-accent);
+}
+
+/* ---- 分类网格（Flame AppCard 的观感） ---- */
+
+.group-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  max-height: 260px;
+  overflow-y: auto;
+  margin-top: 2px;
+}
+
+.group-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 9px 10px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background-color: var(--color-background);
+  color: var(--color-primary);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.1s;
+}
+
+.group-btn:hover {
+  background-color: var(--hover-veil);
+  border-color: var(--color-accent);
+  color: var(--color-primary);
+}
+
+.group-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.group-btn.last {
+  border-color: var(--color-accent);
+}
+
+.group-btn .g-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.group-btn .g-count {
+  flex-shrink: 0;
+  color: var(--color-accent);
+  font-size: 11px;
+}
+
+/* ---- 提示条（离线 / 错误） ---- */
+
+.banner {
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius);
+  padding: 8px 10px;
+}
+
+.banner strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 2px;
+  color: var(--color-danger);
+}
+
+.banner span {
+  display: block;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--color-primary);
+  opacity: 0.85;
+}
+
+/* ---- 设置页通用块 ---- */
+
+.divider {
+  height: 1px;
+  background-color: var(--hairline);
+  margin: 14px 0;
+}
+
+.steps,
+.note {
+  color: var(--color-primary);
+  opacity: 0.7;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.steps code,
+.note code {
+  color: var(--color-accent);
+  opacity: 1;
+}
+
+.toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.server-line {
+  padding: 8px 10px;
+  border-left: 2px solid var(--color-accent);
+  font-size: 12px;
+  word-break: break-all;
+  color: var(--color-accent);
+}
+
+/* hidden 必须赢过任何显式 display */
+[hidden] {
+  display: none !important;
+}

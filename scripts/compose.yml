@@ -1,0 +1,19 @@
+services:
+  flame:
+    image: pawelmalak/flame:latest
+    container_name: flame
+    ports:
+      - "${FLAME_PORT:-5005}:5005"
+    volumes:
+      # 数据库、JWT 密钥、图标、自动备份全在这个目录，丢了等于实例重置
+      - ./data:/app/data
+    environment:
+      # 登录密码（明文比对，改完必须重建容器）
+      PASSWORD: ${FLAME_PASSWORD:?请在 .env 里设置 FLAME_PASSWORD}
+      # 可选：固定 JWT 密钥。留空则首次启动自动生成并写入 data/.secret
+      SECRET: ${FLAME_SECRET:-}
+    # Docker 自动发现容器需要挂 /var/run/docker.sock，
+    # 但那等于把宿主机 Docker 控制权交给这个 Web 应用，默认不开。
+    # volumes:
+    #   - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped

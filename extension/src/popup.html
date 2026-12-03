@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="ui.css" />
+    <title>收藏到 Flame</title>
+  </head>
+  <body>
+    <header>
+      <img class="mark" src="../icons/icon-32.png" alt="" />
+      <strong>SuenWeb</strong>
+      <button id="openOptions" class="ghost" title="设置">设置</button>
+    </header>
+    <main>
+      <p id="pageTitle" class="title">读取当前页面...</p>
+      <p id="serverLine" class="url"></p>
+
+      <div id="loginBox" hidden>
+        <button id="goLogin" class="primary wide">去设置</button>
+      </div>
+
+      <div id="offlineBox" hidden>
+        <p class="banner">
+          <strong id="offlineTitle"></strong>
+          <span id="offlineDetail"></span>
+        </p>
+        <div class="row">
+          <button id="retryBtn">重试</button>
+          <button id="settingsBtn">检查设置</button>
+        </div>
+      </div>
+
+      <div id="groups" class="group-grid" hidden></div>
+
+      <p id="beat" class="status" role="status"></p>
+    </main>
+    <script src="api.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
