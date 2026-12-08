@@ -37,7 +37,7 @@
 |---|---|
 | 收藏 | 网格点选，落库后写 token 失效自动重登 |
 | 新标签页 | 填了地址就接管；用 `tabs.onCreated + onUpdated` 双监听跳转，不用 `chrome_url_overrides` |
-| 导出 HTML | Flame 没有导出功能，这里补上：拉分类与书签生成 Netscape HTML 直接下载 |
+| 导出 HTML | Flame 没有导出功能，这里补上：拉分类、书签与 Apps 生成 Netscape HTML 直接下载；Apps 统一归到「常用应用」分组 |
 
 ### 为什么新标签页不用 override
 

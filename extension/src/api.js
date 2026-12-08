@@ -219,7 +219,10 @@
     return Number.isFinite(t) ? String(Math.floor(t / 1000)) : '';
   }
 
-  function buildNetscapeHtml(categories, bookmarks) {
+  /** Apps 在导出产物里统一归到这个分组（Flame 的 Apps 是独立模型，不属于任何书签分类） */
+  const APP_GROUP_NAME = '常用应用';
+
+  function buildNetscapeHtml(categories, bookmarks, apps, appGroupName) {
     const byCategory = new Map();
     for (const c of categories || []) byCategory.set(c.id, []);
     const orphans = [];
@@ -227,6 +230,7 @@
       if (byCategory.has(b.categoryId)) byCategory.get(b.categoryId).push(b);
       else orphans.push(b);
     }
+    const appItems = (apps || []).filter((a) => a && a.url);
     const lines = [
       '<!DOCTYPE NETSCAPE-Bookmark-file-1>',
       '<!-- 由 suenweb 扩展从 Flame 导出 -->',
@@ -245,6 +249,7 @@
       lines.push('    </DL><p>');
     };
     for (const c of categories || []) emit(c.name, byCategory.get(c.id) || []);
+    if (appItems.length) emit(appGroupName || APP_GROUP_NAME, appItems);
     if (orphans.length) emit('未分类', orphans);
     lines.push('</DL><p>');
     return lines.join('\n') + '\n';
@@ -390,19 +395,31 @@
     return { path: target, status: res.status };
   }
 
+  /** 一次拉全备份所需的三类数据。apps 拉不到就整体失败，避免「静默少一组」的旧问题重演 */
+  async function fetchSnapshot(baseUrl, token) {
+    const [categories, bookmarks, apps] = await Promise.all([
+      request(baseUrl, '/api/categories', { token }),
+      request(baseUrl, '/api/bookmarks', { token }),
+      request(baseUrl, '/api/apps', { token }),
+    ]);
+    return { categories: categories || [], bookmarks: bookmarks || [], apps: apps || [] };
+  }
+
   /** 抓取全部数据并生成备份 HTML */
   async function buildBackup(baseUrl, password) {
     const cfg = await getConfig();
-    const [categories, bookmarks] = await Promise.all([
-      request(baseUrl, '/api/categories'),
-      request(baseUrl, '/api/bookmarks'),
-    ]);
-    void cfg; void password;
-    return { html: buildNetscapeHtml(categories, bookmarks), count: (bookmarks || []).length, categories: (categories || []).length };
+    const { categories, bookmarks, apps } = await fetchSnapshot(baseUrl, cfg.token || undefined);
+    void password;
+    return {
+      html: buildNetscapeHtml(categories, bookmarks, apps),
+      count: bookmarks.length,
+      categories: categories.length,
+      apps: apps.length,
+    };
   }
 
   globalThis.SuenwebAPI = {
-    EXT, KEYS,
+    EXT, KEYS, APP_GROUP_NAME,
     getConfig, setConfig, clearToken, storageGet, storageSet,
     normalizeBaseUrl, permissionPattern, hasHostPermission, ensureHostPermission,
     describeError, makeError,
@@ -410,6 +427,6 @@
     normalizeUrl, getActiveTab,
     escapeHtml, buildNetscapeHtml, parseNetscapeHtml, categoryOf,
     timestampSuffix, downloadText,
-    webdavPut, ensureCollections, buildBackup, joinUrl,
+    webdavPut, ensureCollections, fetchSnapshot, buildBackup, joinUrl,
   };
 })();

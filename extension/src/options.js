@@ -121,16 +121,14 @@
     el.exportBtn.disabled = true;
     setStatus('读取 Flame 数据...');
     try {
-      const [categories, bookmarks] = await Promise.all([
-        API.request(cfg.baseUrl, '/api/categories'),
-        API.request(cfg.baseUrl, '/api/bookmarks'),
-      ]);
-      const total = (bookmarks || []).length;
-      if (!total) return setStatus('Flame 里还没有书签', true);
-      const html = API.buildNetscapeHtml(categories, bookmarks);
+      const { categories, bookmarks, apps } = await API.fetchSnapshot(cfg.baseUrl);
+      const total = bookmarks.length;
+      const appTotal = apps.length;
+      if (!total && !appTotal) return setStatus('Flame 里还没有书签', true);
+      const html = API.buildNetscapeHtml(categories, bookmarks, apps);
       const filename = 'suenweb-flame-' + API.timestampSuffix() + '.html';
       API.downloadText(filename, html, 'text/html;charset=utf-8');
-      setStatus('已导出 ' + (categories || []).length + ' 个分类 / ' + total + ' 条书签 → ' + filename);
+      setStatus('已导出 ' + categories.length + ' 个分类 / ' + total + ' 条书签 / ' + appTotal + ' 个应用 → ' + filename);
     } catch (error) {
       setStatus('导出失败 · ' + API.describeError(error).title, true);
     } finally {
@@ -286,14 +284,11 @@
       if (!perm.ok) {
         return setWdStatus('需要授权 ' + perm.pattern + '（在弹窗里点「允许」）', true);
       }
-      const [categories, bookmarks] = await Promise.all([
-        API.request(cfg.baseUrl, '/api/categories'),
-        API.request(cfg.baseUrl, '/api/bookmarks'),
-      ]);
-      const html = API.buildNetscapeHtml(categories, bookmarks);
+      const { categories, bookmarks, apps } = await API.fetchSnapshot(cfg.baseUrl);
+      const html = API.buildNetscapeHtml(categories, bookmarks, apps);
       const result = await API.webdavPut(wd, 'flame-backup.html', html);
       await API.setConfig({ webdav: Object.assign({}, cfg.webdav, wd, { lastRunAt: new Date().toISOString(), lastError: '' }) });
-      setWdStatus('已上传 ' + (bookmarks || []).length + ' 条书签到 ' + result.path);
+      setWdStatus('已上传 ' + bookmarks.length + ' 条书签 + ' + apps.length + ' 个应用到 ' + result.path);
     } catch (error) {
       setWdStatus('上传失败 · ' + (error && error.message ? error.message : '未知错误'), true);
     } finally {

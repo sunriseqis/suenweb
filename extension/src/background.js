@@ -95,11 +95,8 @@ async function runBackup() {
       token = await API.login(cfg.baseUrl, cfg.password);
       await API.setConfig({ flameToken: token });
     }
-    const [categories, bookmarks] = await Promise.all([
-      API.request(cfg.baseUrl, '/api/categories', { token }),
-      API.request(cfg.baseUrl, '/api/bookmarks', { token }),
-    ]);
-    const html = API.buildNetscapeHtml(categories, bookmarks);
+    const { categories, bookmarks, apps } = await API.fetchSnapshot(cfg.baseUrl, token);
+    const html = API.buildNetscapeHtml(categories, bookmarks, apps);
     await API.webdavPut(wd, 'flame-backup.html', html);
     await API.setConfig({ webdav: Object.assign({}, wd, { lastRunAt: new Date().toISOString(), lastError: '' }) });
   } catch (error) {

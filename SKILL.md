@@ -449,8 +449,10 @@ node extension/scripts/pack.mjs
 
 ### 6.3 导入 / 导出
 
-**导出**：设置页「导出为 HTML」→ 拉 `/api/categories` + `/api/bookmarks` → Netscape HTML → 下载。
+**导出**：设置页「导出为 HTML」→ 拉 `/api/categories` + `/api/bookmarks` + `/api/apps` → Netscape HTML → 下载。
 Flame 自己没有导出功能（只有 `.dev/bookmarks_importer.py` 与数据库备份）。
+**Apps 统一归到「常用应用」分组**——Flame 的 Apps 是独立模型（`apps` 表），不属于任何书签分类，
+所以不按 `categoryId` 混进分类文件夹；分组名由 `extension/src/api.js` 的 `APP_GROUP_NAME` 决定。
 
 **导入**：设置页「导入 HTML」→ 选浏览器导出的书签文件 → 解析 → **按归一化 URL 去重** →
 预览「文件内 N 条 → 待导入 X 条，已存在跳过 Y 条，涉及 Z 个分类」→ 确认后才写。
@@ -458,14 +460,17 @@ Flame 自己没有导出功能（只有 `.dev/bookmarks_importer.py` 与数据�
 
 ### 6.4 WebDAV 自动备份
 
-设置页填目录地址、用户名、密码、间隔（小时），启用后由 `alarms` 定时把全量书签导出成
+设置页填目录地址、用户名、密码、间隔（小时），启用后由 `alarms` 定时把全量书签与 Apps 导出成
 `flame-backup.html` 覆盖上传；「立即备份一次」用于当场验证。
+产物与 6.3 的「导出为 HTML」是**同一份生成逻辑**（`fetchSnapshot` + `buildNetscapeHtml`），Apps 同样进「常用应用」分组。
 
-三个必须知道的点：
+五个必须知道的点：
 
 1. **浏览器开着才会备份**——`alarms` 是浏览器进程内的定时器。要 7×24 就别放扩展里，用 NAS 上的 cron + rclone。
 2. **目标目录不存在会 409**。多数 WebDAV 不支持 PUT 自动建目录，扩展会先逐级 `MKCOL` 再重试 PUT；自建别的客户端时也要处理这一步。
 3. 文件名固定 `flame-backup.html`（覆盖，不做轮转——轮转要 PROPFIND 列目录，复杂度不划算）。
+4. **这份 HTML 恢复不出 Apps**。Netscape 书签格式没有 App 的概念，`description` 也无处可放；导入时「常用应用」只是个普通分类，Apps 会退化成书签、失去联动 Docker 状态的能力。要无损恢复 Apps 只能走 `data/db.sqlite`（阶段 8）。
+5. **`/api/apps` 拉不到时备份整体失败并报错**，不会静默只备书签——刻意如此，避免再出现「产物里悄悄少一组」。
 
 ### 6.5 新标签页
 
